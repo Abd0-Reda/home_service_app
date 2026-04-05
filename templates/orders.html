@@ -1,0 +1,63 @@
+{% extends 'base.html' %} {% block title %}الطلبات{% endblock %} {% block
+content %}
+<div class="container mt-4">
+  <div class="card shadow border-0">
+    <div class="card-body">
+      <h2 class="mb-4 fw-bold text-primary">
+        <i class="bi bi-list-check"></i> جميع الطلبات
+      </h2>
+
+      {% if not current_user.is_authenticated or not current_user.is_admin %}
+      <div class="alert alert-danger">
+        <i class="bi bi-x-circle"></i> لا يمكن الوصول إلى هذه الصفحة إلا
+        للمسؤولين.
+      </div>
+      {% else %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>الخدمة</th>
+              <th>المستخدم</th>
+              <th>التاريخ</th>
+              <th>الحالة</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in bookings %}
+            <tr class="{% if booking.is_new %}table-warning{% endif %}">
+              <td>{{ booking.id }}</td>
+              <td>{{ booking.service.name }}</td>
+              <td>{{ booking.user.name }}</td>
+              <td>{{ booking.date.strftime('%Y-%m-%d') }}</td>
+              <td>{{ booking.status }}</td>
+              <td>
+                {% if booking.status == 'Pending' %}
+                <a
+                  href="{{ url_for('confirm_booking', booking_id=booking.id) }}"
+                  class="btn btn-sm btn-success"
+                >
+                  <i class="bi bi-check-circle"></i> تأكيد
+                </a>
+                <a
+                  href="{{ url_for('cancel_booking', booking_id=booking.id) }}"
+                  class="btn btn-sm btn-danger"
+                >
+                  <i class="bi bi-x-circle"></i> إلغاء
+                </a>
+                {% else %}
+                <span class="text-muted">لا يوجد إجراءات</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

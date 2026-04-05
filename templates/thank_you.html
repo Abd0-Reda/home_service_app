@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}شكرًا{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h2 class="mb-3 text-success">شكرًا {{ customer_name }}!</h2>
+                <p class="mb-3">تم حجز الخدمة <strong>{{ service_name }}</strong> بنجاح.</p>
+                <ul class="list-group text-end mb-3">
+                    <li class="list-group-item"><strong>رقم الهاتف:</strong> {{ phone }}</li>
+                    <li class="list-group-item"><strong>العنوان:</strong> {{ address }}</li>
+                    <li class="list-group-item"><strong>التاريخ:</strong> {{ date }}</li>
+                </ul>
+                <a href="{{ url_for('home') }}" class="btn btn-primary w-100">العودة للرئيسية</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

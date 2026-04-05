@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}حجز سريع{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h3 class="card-title mb-4 text-center">حجز سريع: {{ service.name }}</h3>
+                <form action="{{ url_for('quick_book', service_id=service.id) }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">اختر التاريخ:</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">تأكيد الحجز السريع</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
